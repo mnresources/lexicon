@@ -1,0 +1,11 @@
+{
+  "name": "Lexicon — 言葉と思考の書斎",
+  "short_name": "Lexicon",
+  "description": "物語の情景を味わい、そこから自分の言葉を探す書斎。",
+  "lang": "ja",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f2eb",
+  "theme_color": "#f5f2eb",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
