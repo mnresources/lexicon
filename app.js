@@ -83,7 +83,7 @@
   }
   function renderHome() {
     const host = document.querySelector('#view-home');
-    if (practiceStage === 'idle' || !activePrompt) { host.innerHTML = `<div class="page-wrap">${homeIntro()}</div>`; return; }
+    if (!activePrompt) { host.innerHTML = `<div class="page-wrap">${homeIntro()}</div>`; return; }
     host.innerHTML = `<div class="page-wrap practice-wrap"><button class="text-back" data-action="leave">← 書斎へ戻る</button><div class="practice-heading"><p class="eyebrow">${activePrompt.type === 'meaning' ? 'MEANING TO WORD' : 'SCENE TO WORD'}</p><h1>${activePrompt.type === 'meaning' ? '意味から、言葉を探す' : '情景から、言葉を探す'}</h1><p>${activePrompt.type === 'meaning' ? '見覚えのある語を、手がかりなしで思い出してみます。' : 'ひと呼吸おいて、場面を心の中に置いてみてください。'}</p></div>
       <article class="scene-card"><span class="scene-label">${activePrompt.type === 'meaning' ? '意味の手がかり' : '情景'}</span><blockquote>${ruby(activePrompt.text)}</blockquote><div class="scene-question">${esc(activePrompt.question)}</div></article>
       <label class="field-label" for="answer-input">まずは、浮かんだことを自分の言葉で</label><textarea id="answer-input" class="answer-area" placeholder="例：輪郭がぼやけて、現実ではないような感じ……" ${practiceStage === 'revealed' || practiceStage === 'saved' ? 'disabled' : ''}>${esc(activePrompt.answer || '')}</textarea>
